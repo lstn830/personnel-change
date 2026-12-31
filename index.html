@@ -121,7 +121,7 @@
 
 <script>
 /* ================= 設定 ================= */
-var PAGE_VER = 'v13（1151231）';
+var PAGE_VER = 'v14（1151231）';
 // 部署 Apps Script 後，把網頁應用程式網址（/exec 結尾）貼在這裡
 var API_URL = 'https://script.google.com/macros/s/AKfycbxGWU8Yd1w1qSBFTta-Xc5YTGGyb4MDB6-f2mqHRJKxcm_5qOCj19-tHbVWocJgmK00/exec';
 var TOKEN = '', ME = null, LIST = [], STORES = [], VIEW = 'apply', EDIT = null, SUBJ = true, TITLES = [], MEAL = 0, NOMEAL = [], PAY = null, APAD = null, SPAD = null, FILTER = '', QUERY = '';
@@ -298,7 +298,7 @@ function renderApply(){
     '<label class="f">原店別<select id="aStore">' + opts + '</select></label>' +
     '<label class="f">事業部門<input type="text" id="aDept" list="depts" maxlength="40"></label><datalist id="depts">' + depts.map(function(d){ return '<option value="' + esc(d) + '">'; }).join('') + '</datalist>' +
     '<label class="f">原職稱<select id="aTitle">' + topts('請選擇') + '</select></label>' + dateIn('aEff', '異動生效日') + '</div><div id="aRoster"></div>' +
-    '<p class="note">申請日期：<span id="aDay">' + today() + '</span>，以送出當天為準</p></div>' +
+    '<p class="note">申請日期：<span id="aDay">' + today() + '</span></p></div>' +
   '<div class="card"><h2>職務異動情形</h2><p class="note">可以選多項，例如調店同時升職。只調整薪資的話，這裡不用選。</p><div id="aMoves">' +
     mv('調店', '調店', '<label class="f">調到哪一家店<select id="aTo">' + opts + '</select></label>') + mv('升職', '升職') + mv('降職', '降職') +
     mv('留職停薪', '留職停薪', '<label class="f">留停原因<select id="aKind"><option value="">請選擇</option><option value="法定原因">法定原因（如育兒、兵役、傷病）</option><option>私人原因</option></select></label>' + dateIn('aFrom', '開始日') + dateIn('aUntil', '結束日') + '<div class="box warn" style="margin:0;grid-column:1/-1">' + leaveRules().join('<br>') + '</div>') + '</div>' +
